@@ -9,9 +9,9 @@ required). Deploy = commit + push.
 
 ```
 .
-├── index.html            # Homepage — links out to each project below
+├── index.html            # Homepage — plain page; links only to the MLB and F1 projects (others listed as text)
 ├── scripts/
-│   └── daily_update.sh   # Cron job (launchd): runs the MLB update daily (auto-push is broken, see below)
+│   └── daily_update.sh   # MLB update script (launchd job currently removed, see below)
 ├── f1/                    # F1 season tracker
 │   ├── update.py
 │   ├── f1_cache.json      # Build-time cache (fetched season data)
@@ -59,10 +59,17 @@ python3 update.py --clear-year 2025
 
 python3 update_nyt.py            # regenerate nyt.html from the same cache
 ```
-Runs automatically every day via `scripts/daily_update.sh` (launchd cron),
-which is *supposed* to also commit and push if anything changed — in
-practice the auto-commit/push has never reliably worked from cron, so the
-generated files still need to be pushed manually most days (TODO: fix this).
+The daily launchd job that ran `scripts/daily_update.sh` was removed on
+2026-09-28 (its git push step never worked: macOS blocked it from reading the
+repo under ~/Documents). The plist is saved at
+`~/Library/LaunchAgents.disabled/com.billblatzheim.dailyupdate.plist`; to
+restart it, move it back to `~/Library/LaunchAgents/` and run
+`launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.billblatzheim.dailyupdate.plist`.
+Note that plist runs `~/bin/daily_update.sh`, not the copy in this repo.
+
+The GitHub Actions workflow (`.github/workflows/daily-update.yml`) had its
+daily `schedule` trigger commented out on 2026-09-28 as well; it can still be
+run by hand from the Actions tab. Uncomment the `schedule` block to re-enable.
 
 ### MNBA Elo Ratings (`mnba-ratings/`)
 ```

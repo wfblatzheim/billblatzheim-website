@@ -1,8 +1,10 @@
 name: Daily Sports Update
 
 on:
-  schedule:
-    - cron: '0 9 * * *'  # 4 AM CDT (UTC-5) = 9 AM UTC
+  # Scheduled runs disabled 2026-09-28 until the updates are rebuilt.
+  # To re-enable, uncomment:
+  # schedule:
+  #   - cron: '0 9 * * *'  # 4 AM CDT (UTC-5) = 9 AM UTC
   workflow_dispatch:       # allows manual trigger from GitHub UI
 
 jobs:
